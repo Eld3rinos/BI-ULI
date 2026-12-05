@@ -1,6 +1,6 @@
 // Written by scripts/web.sh: this build's files from the cache, a new build takes over once the app is closed.
-const CACHE = "uli-fd38a3e80950";
-const FILES = ["658820f72b4617efb380.wasm", "88986801fc03bff0166a.wasm", "apple-touch-icon.png", "check.html", "google_sans_flex.ttf", "icon-192.png", "icon-512.png", "index.html", "jetbrains_mono.ttf", "manifest.webmanifest", "questions.json", "uli.js", "uli.js.LICENSE.txt", "web.js"];
+const CACHE = "uli-a6630ae442f8";
+const FILES = ["658820f72b4617efb380.wasm", "88986801fc03bff0166a.wasm", "apple-touch-icon.png", "google_sans_flex.ttf", "icon-192.png", "icon-512.png", "index.html", "jetbrains_mono.ttf", "manifest.webmanifest", "questions.json", "uli.js", "uli.js.LICENSE.txt", "web.js"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", ...FILES].map((f) => new Request(f, { cache: "no-cache" }))))));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
   .then((keys) => Promise.all(keys.filter((k) => k.startsWith("uli-") && k !== CACHE).map((k) => caches.delete(k))))
