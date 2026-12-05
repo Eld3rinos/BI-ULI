@@ -61,3 +61,29 @@ val webFiles = tasks.register<Sync>("webFiles") {
     into(layout.buildDirectory.dir("generated/webFiles"))
 }
 kotlin.sourceSets.named("wasmJsMain") { resources.srcDir(webFiles) }
+
+// Safari 27.2 (iOS and macOS) shows the app as a white page: WebKit bug 329421 (JetBrains CMP-10986) hands float
+// arguments of a JS tail call into a Wasm export over as NaN once the caller is optimized, and skiko.mjs routes every
+// Skia call through such a wrapper ("(...a) => (f = loadedWasm._.f)(...a)"), so Compose measures and draws garbage.
+// Each wrapper's call goes inside a try block, which is never a tail position (and which the minifier keeps).
+// Remove once Safari ships the WebKit fix. The build fails if a wrapper is left in tail position.
+listOf("unpackSkikoWasmRuntime", "processSkikoRuntimeForKWasm").forEach { name ->
+    tasks.matching { it.name == name }.configureEach {
+        // never restored from the build cache or skipped as up to date: the fix lives in this action
+        outputs.cacheIf { false }
+        outputs.upToDateWhen { false }
+        doLast {
+            val skikoTailCall = Regex("""^export let (\w+) = \(\.\.\.a\) => \(\1 = loadedWasm\._\["\1"\]\)\(\.\.\.a\)$""", RegexOption.MULTILINE)
+            val skikoLeftover = Regex("""=> \(\w+ = loadedWasm\._\[""")
+            outputs.files.asFileTree.matching { include("**/skiko.mjs") }.forEach { f ->
+                val text = f.readText()
+                val fixed = skikoTailCall.replace(text) { m ->
+                    val n = m.groupValues[1]
+                    "export let $n = (...a) => { try { return ($n = loadedWasm._[\"$n\"])(...a) } catch (e) { throw e } }"
+                }
+                check(!skikoLeftover.containsMatchIn(fixed)) { "$f: a Skiko wrapper is still a tail call (Safari 27.2 white page)" }
+                if (fixed != text) f.writeText(fixed)
+            }
+        }
+    }
+}
