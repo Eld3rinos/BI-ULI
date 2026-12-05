@@ -22,7 +22,6 @@ window.uliWeb = (() => {
     el("p").textContent = text;
   }
   function fail(kind) {
-    diag("fail " + kind);
     if (!splashOn || failedOnce) return;
     failedOnce = true;
     say(TEXT[kind], "failed");
@@ -60,15 +59,8 @@ window.uliWeb = (() => {
     el().classList.remove("slow");
     say(now - started > 2500 && !(navigator.serviceWorker && navigator.serviceWorker.controller) ? TEXT.first : "Načítá se…");
   }, 250);
-  // the last startup events, kept on the device for check.html (a phone has no console to read)
-  const diag = (what) => { try {
-    const log = JSON.parse(localStorage.getItem("uli.diag") || "[]");
-    log.push(new Date().toISOString().slice(11, 19) + " " + String(what).slice(0, 300));
-    localStorage.setItem("uli.diag", JSON.stringify(log.slice(-25)));
-  } catch (e) { /* storage off */ } };
-  diag("start " + (document.querySelector('meta[name="uli-rev"]') || {}).content);
-  addEventListener("error", (e) => { diag("error: " + (e.error && (e.error.stack || e.error.message) || e.message)); if (splashOn) failure(e.error || e.message); else crashed(); });
-  addEventListener("unhandledrejection", (e) => { diag("rejection: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); if (splashOn) failure(e.reason); else crashed(); });
+  addEventListener("error", (e) => { if (splashOn) failure(e.error || e.message); else crashed(); });
+  addEventListener("unhandledrejection", (e) => { if (splashOn) failure(e.reason); else crashed(); });
   addEventListener("offline", () => { if (splashOn && got < total()) fail("offline"); });
   addEventListener("DOMContentLoaded", () => {
     el("button").addEventListener("click", () => location.reload());
@@ -77,7 +69,6 @@ window.uliWeb = (() => {
   function ready() {
     if (!splashOn) return;
     splashOn = false; clearInterval(tick); window.fetch = origFetch;
-    diag("ready, canvas " + (() => { const c = findCanvas(document.getElementById("app")); return c ? c.width + "x" + c.height : "?"; })());
     const s = el(); if (!s) return;
     s.classList.add("gone");
     setTimeout(() => s.remove(), 250);
@@ -91,11 +82,10 @@ window.uliWeb = (() => {
     if (!document.hidden) { location.reload(); return; }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); });
   }
-  // Compose puts its canvas inside a shadow root
-  const findCanvas = (n) => { for (const c of n.children || []) { if (c.tagName === "CANVAS") return c; const f = (c.shadowRoot && findCanvas(c.shadowRoot)) || findCanvas(c); if (f) return f; } return null; };
   function watchCanvas() {
-    const canvas = findCanvas(document.getElementById("app"));
-    if (canvas) canvas.addEventListener("webglcontextlost", () => { diag("webgl context lost"); reloadWhenSeen(); });
+    const find = (n) => { for (const c of n.children || []) { if (c.tagName === "CANVAS") return c; const f = (c.shadowRoot && find(c.shadowRoot)) || find(c); if (f) return f; } return null; };
+    const canvas = find(document.getElementById("app"));
+    if (canvas) canvas.addEventListener("webglcontextlost", reloadWhenSeen);
   }
   let barShown = false;
   function bar(text, reload) {
