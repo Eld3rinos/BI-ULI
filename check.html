@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ULI: kontrola prohlížeče</title>
+<style>
+  body { margin: 0; padding: 16px; font: 15px/1.45 -apple-system, system-ui, sans-serif; background: #FBF7F0; color: #1E1C17; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 14px; color: #4F4739; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  td { padding: 7px 6px; border-bottom: 1px solid #E4DCCB; vertical-align: top; word-break: break-word; }
+  td:first-child { width: 38%; color: #4F4739; }
+  .ok { color: #1B6E3A; font-weight: 600; } .bad { color: #B3261E; font-weight: 600; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #F1EADD; padding: 10px; border-radius: 10px; font-size: 12px; margin: 0 0 14px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 11px 16px; margin: 0 8px 10px 0; background: #1E1C17; color: #FFF8EC; }
+  button.soft { background: #E4DCCB; color: #1E1C17; }
+  iframe { display: block; width: 100%; height: 420px; border: 2px solid #E4DCCB; border-radius: 12px; margin: 0 0 14px; background: #fff; }
+</style>
+</head>
+<body>
+<h1>ULI: kontrola prohlížeče</h1>
+<p class="lead">Nech stránku otevřenou, dokud řádek „Zkouška spuštění“ nepřestane ukazovat „běží“ (nejvýš minutu). Pak udělej snímek obrazovky celé stránky nebo zkopíruj zprávu tlačítkem dole.</p>
+<h2 style="font-size:16px;margin:0 0 6px">Appka v náhledu</h2>
+<div id="preview"></div>
+<table id="t"></table>
+<h2 style="font-size:16px;margin:0 0 6px">Záznam spuštění appky</h2>
+<pre id="log">(načítá se…)</pre>
+<button id="copy">Zkopírovat zprávu</button>
+<button id="clear" class="soft">Vymazat mezipaměť webu</button>
+<button id="open" class="soft">Otevřít appku</button>
+<script>
+"use strict";
+const rows = [];
+const t = document.getElementById("t");
+function row(name, value, good) {
+  const tr = document.createElement("tr");
+  const a = document.createElement("td"); a.textContent = name;
+  const b = document.createElement("td"); b.textContent = value;
+  if (good === true) b.className = "ok"; else if (good === false) b.className = "bad";
+  tr.append(a, b); t.append(tr);
+  rows.push(name + ": " + value);
+  return b;
+}
+const bytes = (a) => new Uint8Array(a);
+const hdr = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
+const validate = (m) => { try { return typeof WebAssembly === "object" && WebAssembly.validate(bytes(hdr.concat(m))); } catch (e) { return false; } };
+
+const ua = navigator.userAgent;
+const ios = (ua.match(/OS (\d+)[_.](\d+)(?:[_.](\d+))? like Mac OS X/) || []).slice(1).filter(Boolean).join(".");
+row("Prohlížeč", ua);
+if (ios) row("Verze iOS", ios + (Number(ios.split(".")[0]) > 18 || ios.startsWith("18.") && Number(ios.split(".")[1]) >= 2 ? " (stačí)" : " (potřeba 18.2+)"),
+  Number(ios.split(".")[0]) > 18 || (ios.startsWith("18.") && Number(ios.split(".")[1]) >= 2));
+row("Verze webu", "načítá se…").id = "rev";
+row("WebAssembly", typeof WebAssembly === "object" ? "ano" : "NE (vypnuté, např. Režim blokování / Lockdown Mode)", typeof WebAssembly === "object");
+// (type (struct)) : the smallest module that needs Wasm GC, which Kotlin/Wasm needs
+row("Wasm GC", validate([0x01, 0x03, 0x01, 0x5f, 0x00]) ? "ano" : "NE", validate([0x01, 0x03, 0x01, 0x5f, 0x00]));
+let gl = "NE", gl2 = false;
+try {
+  const c = document.createElement("canvas");
+  const g = c.getContext("webgl2"); gl2 = !!g;
+  const g1 = g || c.getContext("webgl");
+  if (g1) gl = (g ? "WebGL 2" : "WebGL 1") + ", " + (g1.getParameter(g1.VERSION) || "");
+} catch (e) { gl = "NE (" + e.message + ")"; }
+row("WebGL", gl, gl2);
+row("Obrazovka", screen.width + "×" + screen.height + " @" + devicePixelRatio + "x, okno " + innerWidth + "×" + innerHeight);
+let ls = "NE";
+try { localStorage.setItem("uli.check", "1"); localStorage.removeItem("uli.check"); ls = "ano"; } catch (e) { ls = "NE (" + e.name + ")"; }
+row("Úložiště (localStorage)", ls, ls === "ano");
+const sw = row("Service worker", "zjišťuje se…");
+(async () => {
+  if (!("serviceWorker" in navigator)) { sw.textContent = "nepodporován"; return; }
+  const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
+  const keys = self.caches ? await caches.keys().catch(() => []) : [];
+  sw.textContent = regs.length + " registrace, mezipaměti: " + (keys.join(", ") || "žádné");
+  rows.push("Service worker: " + sw.textContent);
+})();
+fetch("index.html", { cache: "no-store" }).then((r) => r.text()).then((h) => {
+  const m = h.match(/uli-rev" content="([^"]+)"/);
+  const el = document.getElementById("rev"); el.textContent = m ? m[1] : "?";
+  rows.push("Verze webu (server): " + el.textContent);
+}).catch((e) => { document.getElementById("rev").textContent = "chyba: " + e.message; });
+
+// Starts the app in a hidden frame (same site, so its state can be read) and reports how far it got.
+const logEl = document.getElementById("log");
+const stored = () => { try { return JSON.parse(localStorage.getItem("uli.diag") || "[]"); } catch (e) { return []; } };
+const before = stored();
+const probe = row("Zkouška spuštění", "běží…");
+const frame = document.createElement("iframe");
+frame.src = "./?check=" + Date.now();
+document.getElementById("preview").append(frame);
+const frameErrors = [];
+frame.addEventListener("load", () => {
+  try {
+    const w = frame.contentWindow;
+    w.addEventListener("error", (e) => frameErrors.push("error: " + (e.message || e.error)));
+    w.addEventListener("unhandledrejection", (e) => frameErrors.push("rejection: " + (e.reason && e.reason.message || e.reason)));
+  } catch (e) { frameErrors.push("frame: " + e.message); }
+});
+const begun = Date.now();
+function look() {
+  let state = "?", done = false;
+  try {
+    const d = frame.contentDocument;
+    const s = d.getElementById("splash");
+    const find = (n) => { for (const x of n.children || []) { if (x.tagName === "CANVAS") return x; const f = (x.shadowRoot && find(x.shadowRoot)) || find(x); if (f) return f; } return null; };
+    const c = d.getElementById("app") && find(d.getElementById("app"));
+    const failed = s && s.classList.contains("failed");
+    done = !s || failed || Date.now() - begun > 60000;
+    state = (s ? (done ? "" : "běží… ") + "úvodní obrazovka svítí: „" + (s.querySelector("p") || {}).textContent + "“" : "appka se vykreslila")
+      + ", plátno " + (c ? c.width + "×" + c.height : "žádné") + ", " + Math.round((Date.now() - begun) / 1000) + " s";
+    probe.className = !s ? "ok" : done ? "bad" : "";
+  } catch (e) { state = "nelze přečíst (" + e.message + ")"; probe.className = "bad"; done = true; }
+  probe.textContent = state;
+  const log = stored();
+  logEl.textContent = [
+    ...(log.length ? log : ["(prázdný: appka se nespustila ani jednou, nebo je úložiště vypnuté)"]),
+    ...(before.length ? [] : ["(před touto zkouškou nebyl žádný záznam)"]),
+    ...frameErrors,
+  ].join("\n");
+  if (done) rows.push("Zkouška spuštění: " + state); else setTimeout(look, 1000);
+}
+setTimeout(look, 1000);
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = rows.join("\n") + "\n\n" + logEl.textContent;
+  try { await navigator.clipboard.writeText(text); alert("Zkopírováno."); }
+  catch (e) { prompt("Zkopíruj text:", text); }
+});
+document.getElementById("clear").addEventListener("click", async () => {
+  try {
+    for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (self.caches) for (const k of await caches.keys()) await caches.delete(k);
+    alert("Mezipaměť vymazána (postup v otázkách zůstal). Teď otevři appku znovu.");
+  } catch (e) { alert("Nepodařilo se: " + e.message); }
+});
+document.getElementById("open").addEventListener("click", () => { location.href = "./"; });
+</script>
+</body>
+</html>
