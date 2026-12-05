@@ -66,16 +66,16 @@ class ContentTest {
         fun marked(text: String, english: Boolean) = Code.spans(text, english).map { text.substring(it.first, it.last + 1) }
         assertEquals(listOf("ls -S"), marked("The command ls -S will sort files:", true))
         assertEquals(listOf("cp"), marked("When using the cp command, you must provide both", true))
-        assertEquals(listOf("-S", "-r", "ls -Sr"), marked("-S triedi podľa veľkosti. Opačné poradie dostaneš pridaním -r (ls -Sr).", false))
+        assertEquals(listOf("-S", "-r", "ls -Sr"), marked("-S řadí podle velikosti. Opačné pořadí dostaneš přidáním -r (ls -Sr).", false))
         assertFalse(marked("Free as in freedom, not free beer.", false).isNotEmpty())
         // A numeric argument stays inside the command (Q41).
-        assertEquals(listOf("-eq", "test \$USERS -eq 5"), marked("-eq porovnáva celé čísla, takže test \$USERS -eq 5 je pravda.", false))
-        assertEquals(listOf("chmod 4755"), marked("Spusti chmod 4755 na program.", false))
-        // A letter named as a letter is code (Q61, Q27, Q58); the conjunction in "malé a veľké" is not.
-        assertEquals(listOf("L", "l"), marked("Veľké L = Lock, malé l = login (premenovanie).", false))
-        assertEquals(listOf("S"), marked("Veľké S = Size, najväčší navrchu.", false))
-        assertEquals(listOf("g", "G"), marked("Malé g: jedna primárna. Veľké G: viac doplnkových.", false))
-        assertTrue(marked("mieša malé a veľké písmená a symboly", false).isEmpty())
+        assertEquals(listOf("-eq", "test \$USERS -eq 5"), marked("-eq porovnává celá čísla, takže test \$USERS -eq 5 je pravda.", false))
+        assertEquals(listOf("chmod 4755"), marked("Spusť chmod 4755 na program.", false))
+        // A letter named as a letter is code (Q61, Q27, Q58); the conjunction in "malá a velká" is not.
+        assertEquals(listOf("L", "l"), marked("Velké L = Lock, malé l = login (přejmenování).", false))
+        assertEquals(listOf("S"), marked("Velké S = Size, největší nahoře.", false))
+        assertEquals(listOf("g", "G"), marked("Malé g: jedna primární. Velké G: více doplňkových.", false))
+        assertTrue(marked("míchá malá a velká písmena a symboly", false).isEmpty())
     }
 
     @Test
@@ -95,7 +95,7 @@ class ContentTest {
         assertFalse(q6.hasDistinctSk)
         assertTrue(questions.first { it.id == 67 }.hasDistinctSk)
         assertEquals(
-            "V GNU tar funguje aj tar -tf foo.tar.gz (autodetekcia kompresie), kľúč NDG chce -tzf.",
+            "V GNU tar funguje i tar -tf foo.tar.gz (autodetekce komprese), klíč NDG chce -tzf.",
             questions.first { it.id == 33 }.disputedNote,
         )
         assertEquals(null, questions.first { it.id == 67 }.disputedNote)
@@ -124,9 +124,9 @@ class ContentTest {
     @Test
     fun aLoneEqualsIsCodeOnlyWhenNamedAsTheOperator() {
         fun marked(text: String) = Code.spans(text, english = false).map { text.substring(it.first, it.last + 1) }
-        assertTrue("=" in marked("Operátor = porovnáva reťazce."))
-        assertTrue("=" in marked("Čísla: -eq -ne -lt -gt. Reťazce: = a !=."))
-        assertFalse("=" in marked("Mac = BSD v obleku, nie Linux."))
+        assertTrue("=" in marked("Operátor = porovnává řetězce."))
+        assertTrue("=" in marked("Čísla: -eq -ne -lt -gt. Řetězce: = a !=."))
+        assertFalse("=" in marked("Mac = BSD v obleku, ne Linux."))
         assertFalse("=" in marked("0 = vstup, 1 = výstup, 2 = chyby."))
     }
 

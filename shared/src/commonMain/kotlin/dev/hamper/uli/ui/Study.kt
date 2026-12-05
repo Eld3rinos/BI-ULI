@@ -219,9 +219,9 @@ fun OptionCard(
 private val LEDGE = 4.dp
 
 private fun answerDescription(state: OptState, picked: Boolean): String? = when (state) {
-    OptState.Right -> if (picked) "Tvoja odpoveď, správna" else "Správna odpoveď"
-    OptState.Wrong -> "Tvoja odpoveď, nesprávna"
-    OptState.Missed -> "Správna odpoveď, nevybraná"
+    OptState.Right -> if (picked) "Tvoje odpověď, správná" else "Správná odpověď"
+    OptState.Wrong -> "Tvoje odpověď, špatná"
+    OptState.Missed -> "Správná odpověď, nevybraná"
     else -> null
 }
 
@@ -305,7 +305,7 @@ fun Explanation(
         for (note in wrongNotes) {
             Surface(color = c.wrongContainer.copy(alpha = 0.55f), contentColor = c.onWrongContainer, shape = RoundedCornerShape(18.dp)) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-                    Text("Prečo nie tvoja odpoveď", style = MaterialTheme.typography.labelMedium, color = c.wrong)
+                    Text("Proč ne tvoje odpověď", style = MaterialTheme.typography.labelMedium, color = c.wrong)
                     Spacer(Modifier.height(2.dp))
                     CodeText(note, MaterialTheme.typography.bodyMedium)
                 }
@@ -318,7 +318,7 @@ fun Explanation(
     }
 }
 
-/** "Na skúške vs. v praxi": one tap shows what real Linux does where the exam key disagrees. */
+/** "U zkoušky vs. v praxi": one tap shows what real Linux does where the exam key disagrees. */
 @Composable
 fun Disputed(note: String) {
     var open by remember(note) { mutableStateOf(false) }
@@ -336,11 +336,11 @@ fun Disputed(note: String) {
             Row(Modifier.heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(UliIcons.Balance, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Na skúške vs. v praxi", style = MaterialTheme.typography.labelLarge)
+                Text("U zkoušky vs. v praxi", style = MaterialTheme.typography.labelLarge)
                 Spacer(Modifier.width(4.dp))
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
-                    contentDescription = if (open) "Skryť" else "Ukázať",
+                    contentDescription = if (open) "Skrýt" else "Ukázat",
                     modifier = Modifier.size(20.dp).rotate(if (open) 180f else 0f),
                 )
             }
@@ -349,7 +349,7 @@ fun Disputed(note: String) {
                 CodeText(note, MaterialTheme.typography.bodyMedium, color = scheme.onSurface, modifier = Modifier.padding(end = 6.dp))
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Na skúške platí kľúč, odpovedz podľa neho.",
+                    "U zkoušky platí klíč, odpověz podle něj.",
                     style = MaterialTheme.typography.labelMedium,
                     color = scheme.onSurfaceVariant,
                 )
@@ -374,7 +374,7 @@ fun Hook(text: String) {
             ShapeBadge(UliIcons.Lightbulb, Shapes.flower, c.amber, c.onAmber, size = 30.dp, iconSize = 17.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("Zapamätaj si", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+                Text("Zapamatuj si", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
                 CodeText(text, MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, lineHeight = 24.sp), color = scheme.onSurface)
             }
         }
@@ -429,6 +429,6 @@ fun WrongAnswers(q: Question, picked: Set<Int>, codeOptions: Set<Int>) {
                 }
             }
         }
-        if (missing) Text("Bez odpovede", style = MaterialTheme.typography.bodyMedium, color = c.wrong)
+        if (missing) Text("Bez odpovědi", style = MaterialTheme.typography.bodyMedium, color = c.wrong)
     }
 }

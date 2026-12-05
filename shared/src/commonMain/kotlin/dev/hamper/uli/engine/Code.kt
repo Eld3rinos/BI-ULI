@@ -40,9 +40,9 @@ object Code {
     private fun isFileName(t: String): Boolean =
         fileName.matches(t) && t.substringAfterLast('.').lowercase() in extensions
 
-    private val operatorWords = setOf("operátor", "operator", "operátorom", "operátora")
+    private val operatorWords = setOf("operátor", "operator", "operátorem", "operátoru", "operátora")
 
-    private val letterCase = Regex("(?i)^(mal|veľk)(é|ý|á|ým|ou)$")
+    private val letterCase = Regex("(?i)^(mal|velk)(é|ý|á|ým|ou)$")
     private val number = Regex("^[0-9]{1,6}$")
 
     private val assignment = Regex("^[A-Za-z_][A-Za-z0-9_]*=\\S*$")
@@ -103,7 +103,7 @@ object Code {
             val prev = toks.getOrNull(i - 1)
             val named = prev == null || prev.core.lowercase() in operatorWords || endsClause(text, prev) ||
                 text[prev.end - 1] == ':'
-            val listed = toks.getOrNull(i + 1)?.core in setOf("a", "alebo", "and", "or") &&
+            val listed = toks.getOrNull(i + 1)?.core in setOf("a", "nebo", "and", "or") &&
                 toks.getOrNull(i + 2)?.let { isSymbolic(it.core) } == true
             if (named || listed) code[i] = true
         }

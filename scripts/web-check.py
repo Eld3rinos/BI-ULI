@@ -125,11 +125,11 @@ async def tap(page, name):
 
 
 async def option(page, text):
-    """Taps the option with [text] (its button reads "B", then the text), scrolled into view by "Ďalšie možnosti"."""
+    """Taps the option with [text] (its button reads "B", then the text), scrolled into view by "Další možnosti"."""
     want = plain(text)
     for _ in range(5):
         now = await buttons(page)
-        more = next((b for b in now if plain(b[0]) == plain("Ďalšie možnosti") and b[4] > 0), None)
+        more = next((b for b in now if plain(b[0]) == plain("Další možnosti") and b[4] > 0), None)
         for label, x, y, w, h in now:
             if plain(label) in (want, *(c + want for c in "ABCDEFGH")) and h > 30 and (more is None or y + h / 2 < more[2]):
                 await page.mouse.click(x + w / 2, y + h / 2)
@@ -157,7 +157,7 @@ async def answer(page, right):
             check(False, f"možnosť {text!r} otázky {question['id']}")
             raise SystemExit(1)
     if question["kind"] == "multi":
-        await tap(page, "Skontrolovať")
+        await tap(page, "Zkontrolovat")
 
 
 async def walk(browser, name, options, base):
@@ -177,20 +177,20 @@ async def walk(browser, name, options, base):
       return [c.x - r.x, c.y - r.y, c.width - app.clientWidth, c.height - app.clientHeight].every((d) => Math.abs(d) < 1) && r.bottom <= innerHeight; }""")
     check(fits, "plátno presne vypĺňa appku")
     if "naležato" in name:  # too short to walk without scrolling back up; the button at the bottom edge is enough
-        await tap(page, "Začať")
+        await tap(page, "Začít")
         check(((await stored(page, "uli.session")) or {}).get("quiz") is not None, "ťuk na spodné tlačidlo otvorí kolo")
         await ctx.close()
         return
     hint = "iPhone" in name
-    check((await find(page, "Skryť", 1500) is not None) == hint, "rada o ploche je len na iPhone")
+    check((await find(page, "Skrýt", 1500) is not None) == hint, "rada o ploche je len na iPhone")
     if hint:
-        await tap(page, "Skryť")
-        check("Skryť" not in [b[0] for b in await buttons(page)], "rada sa dá skryť")
-    await tap(page, "Začať")
+        await tap(page, "Skrýt")
+        check("Skrýt" not in [b[0] for b in await buttons(page)], "rada sa dá skryť")
+    await tap(page, "Začít")
     await answer(page, True)
     p = await stored(page, "uli.progress")
     check(bool(p) and len(p["cards"]) == 1, "správna odpoveď je uložená")
-    await tap(page, "Ďalej")
+    await tap(page, "Dál")
     await answer(page, False)
     if SHOTS:
         await page.screenshot(path=os.path.join(SHOTS, f"{name}-chyba.png"))
@@ -198,32 +198,32 @@ async def walk(browser, name, options, base):
     check(len(p["cards"]) == 2 and sum(c["timesWrong"] for c in p["cards"].values()) == 1, "zlá odpoveď je uložená")
     await page.reload()
     await opened(page)
-    check(await find(page, "Ďalej") is not None, "obnovenie stránky sa vráti do kola")
-    await tap(page, "Ďalej")
+    check(await find(page, "Dál") is not None, "obnovenie stránky sa vráti do kola")
+    await tap(page, "Dál")
     await page.evaluate("history.back()")
     await page.wait_for_timeout(1200)
-    check(await find(page, "Pokračovať") is not None, "späť z kola ide na Domov a kolo ostane otvorené")
-    await tap(page, "Pokračovať")
+    check(await find(page, "Pokračovat") is not None, "späť z kola ide na Domov a kolo ostane otvorené")
+    await tap(page, "Pokračovat")
     for _ in range(30):
         s = await stored(page, "uli.session")
         if not s or not s.get("quiz"):
             break
         await answer(page, True)
-        await tap(page, "Ďalej" if await find(page, "Ďalej", 1500) else "Dokončiť")
-    check(await find(page, "Ďalšie kolo") is not None, "kolo sa dohralo do konca")
+        await tap(page, "Dál" if await find(page, "Dál", 1500) else "Dokončit")
+    check(await find(page, "Další kolo") is not None, "kolo sa dohralo do konca")
     if SHOTS:
         await page.wait_for_timeout(1500)
         await page.screenshot(path=os.path.join(SHOTS, f"{name}-koniec.png"))
     await page.evaluate("history.back()")
     await page.wait_for_timeout(1200)
-    await tap(page, "Skúška nanečisto")
+    await tap(page, "Zkouška nanečisto")
     check((await stored(page, "uli.session") or {}).get("exam") is not None, "skúška nanečisto sa spustí")
     await page.reload()
     await opened(page)
-    check((await stored(page, "uli.session") or {}).get("exam") is not None and await find(page, "Ukončiť skúšku") is not None, "obnovenie sa vráti do skúšky")
+    check((await stored(page, "uli.session") or {}).get("exam") is not None and await find(page, "Ukončit zkoušku") is not None, "obnovenie sa vráti do skúšky")
     await page.evaluate("history.back()")
     await page.wait_for_timeout(1200)
-    check(await find(page, "Skúška nanečisto") is not None, "späť z nezačatej skúšky ide na Domov")
+    check(await find(page, "Zkouška nanečisto") is not None, "späť z nezačatej skúšky ide na Domov")
     # offline: only the service worker's cache
     await page.evaluate("navigator.serviceWorker.ready.then(() => 1)")
     await page.reload()
@@ -232,13 +232,13 @@ async def walk(browser, name, options, base):
         await ctx.set_offline(True)
         await page.reload()
         await opened(page)
-        check(await find(page, "Ďalšie kolo") is not None, "offline sa otvorí")
+        check(await find(page, "Další kolo") is not None, "offline sa otvorí")
         await ctx.set_offline(False)
     # damaged progress is kept aside and said, not overwritten
     await page.evaluate("localStorage.setItem('uli.progress', '{zle')")
     await page.reload()
     await opened(page)
-    check(await find(page, "Skúsiť znova") is not None and await page.evaluate("localStorage.getItem('uli.progress.corrupt')") == "{zle", "poškodený postup sa odloží a appka to povie")
+    check(await find(page, "Zkusit znovu") is not None and await page.evaluate("localStorage.getItem('uli.progress.corrupt')") == "{zle", "poškodený postup sa odloží a appka to povie")
     check(not errors, f"konzola bez chýb {errors[:3]}")
     check(not outside, f"nič z cudzieho servera {outside[:3]}")
     await ctx.close()

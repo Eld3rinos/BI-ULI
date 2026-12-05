@@ -81,9 +81,9 @@ fun RoundEndScreen(vm: AppViewModel) {
                     Text(
                         when {
                             s.score == s.total -> "Bez chyby"
-                            good -> "Výborne"
+                            good -> "Výborně"
                             ratio >= 0.6f -> "Dobré kolo"
-                            else -> "Ešte to dáš"
+                            else -> "Ještě to dáš"
                         },
                         style = MaterialTheme.typography.displaySmall,
                         textAlign = TextAlign.Center,
@@ -107,16 +107,16 @@ fun RoundEndScreen(vm: AppViewModel) {
                         if (s.newlyMastered > 0 || s.climbed == 0) {
                             Stat(
                                 value = "+${s.newlyMastered}",
-                                label = "novo zvládnuté",
-                                detail = "spolu $mastered zo ${vm.ids.size}",
+                                label = "nově zvládnuté",
+                                detail = "celkem $mastered ze ${vm.ids.size}",
                                 color = if (s.newlyMastered > 0) c.right else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f),
                             )
                         } else {
                             Stat(
                                 value = "+${s.climbed}",
-                                label = "o krok bližšie",
-                                detail = "zvládnutá po 3. správnej",
+                                label = "o krok blíž",
+                                detail = "zvládnutá po 3. správné",
                                 color = c.right,
                                 modifier = Modifier.weight(1f),
                             )
@@ -124,8 +124,8 @@ fun RoundEndScreen(vm: AppViewModel) {
                         Box(Modifier.fillMaxHeight().padding(vertical = 4.dp).width(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
                         Stat(
                             value = "$readiness %",
-                            label = "odhad na skúške",
-                            detail = "šanca prejsť ${chanceText(chance)}",
+                            label = "odhad u zkoušky",
+                            detail = "šance projít ${chanceText(chance)}",
                             color = if (likely) c.right else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f),
                         )
@@ -135,7 +135,7 @@ fun RoundEndScreen(vm: AppViewModel) {
             if (s.mistakes.isNotEmpty()) {
                 item {
                     Text(
-                        "Na zopakovanie (${s.mistakes.size})",
+                        "K zopakování (${s.mistakes.size})",
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.fillMaxWidth().padding(start = 8.dp, top = 18.dp, bottom = 2.dp),
                     )
@@ -150,9 +150,9 @@ fun RoundEndScreen(vm: AppViewModel) {
         val more = rememberMoreBelow(list)
         val scope = rememberCoroutineScope()
         BottomActions(
-            primary = "Ďalšie kolo",
+            primary = "Další kolo",
             onPrimary = vm::startRound,
-            secondary = "Domov",
+            secondary = "Domů",
             onSecondary = vm::home,
             modifier = Modifier.align(Alignment.BottomCenter),
             onMore = if (more) ({ scope.launch { list.animateScrollBy(list.layoutInfo.viewportSize.height * 0.6f) } }) else null,

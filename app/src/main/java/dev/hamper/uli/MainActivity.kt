@@ -72,6 +72,6 @@ private class AndroidHost(private val app: Application, private val handle: Save
     }
 
     override fun saveFailed() = app.mainExecutor.execute {
-        Toast.makeText(app, "Postup sa nepodarilo uložiť. Skontroluj voľné miesto v telefóne.", Toast.LENGTH_LONG).show()
+        Toast.makeText(app, "Postup se nepodařilo uložit. Zkontroluj volné místo v telefonu.", Toast.LENGTH_LONG).show()
     }
 }

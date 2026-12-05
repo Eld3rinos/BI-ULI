@@ -78,12 +78,12 @@ fun BrowseScreen(vm: AppViewModel, screen: Screen.Browse) {
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = vm::home) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Späť") }
+            IconButton(onClick = vm::home) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zpět") }
             Spacer(Modifier.width(4.dp))
             Column(Modifier.weight(1f)) {
-                Text("Všetky otázky", style = MaterialTheme.typography.titleLarge)
+                Text("Všechny otázky", style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "Zvládnuté ${Srs.masteredCount(vm.ids, progress)} zo ${vm.ids.size}. Ťukni a uvidíš odpoveď.",
+                    "Zvládnuto ${Srs.masteredCount(vm.ids, progress)} ze ${vm.ids.size}. Ťukni a uvidíš odpověď.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -170,7 +170,7 @@ private fun BrowseRow(q: Question, card: CardState, open: Boolean, showSk: Boole
 fun masteryLabel(card: CardState): String = when {
     card.isMastered -> "Zvládnutá"
     card.isNew -> "Nová"
-    else -> "Rozrobená"
+    else -> "Rozpracovaná"
 }
 
 /** New: empty ring. Learning: amber dot. Mastered: green sun with a check. The row says it to TalkBack. */

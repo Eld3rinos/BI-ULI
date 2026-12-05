@@ -142,8 +142,8 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         ModeRow(
-                            title = "Skúška nanečisto",
-                            detail = if (openExam != null) examProgress(openExam.exam.index, openExam.exam.ids.size) else "50 otázok",
+                            title = "Zkouška nanečisto",
+                            detail = if (openExam != null) examProgress(openExam.exam.index, openExam.exam.ids.size) else "50 otázek",
                             icon = UliIcons.Timer,
                             badge = Shapes.clover4,
                             container = MaterialTheme.colorScheme.tertiaryContainer,
@@ -157,7 +157,7 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
                         }
                         ModeRow(
                             title = "Chyby",
-                            detail = if (drill == 0) "Zatiaľ žiadne" else "$drill ${questionsWord(drill)}",
+                            detail = if (drill == 0) "Zatím žádné" else "$drill ${questionsWord(drill)}",
                             icon = UliIcons.Replay,
                             badge = Shapes.softBurst,
                             container = Uli.colors.wrongContainer,
@@ -168,8 +168,8 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
                             shape = if (lastExam != null) groupShape(2, 4) else groupShape(1, 3),
                         )
                         ModeRow(
-                            title = "Všetky otázky",
-                            detail = "${ids.size} otázok",
+                            title = "Všechny otázky",
+                            detail = "${ids.size} otázek",
                             icon = UliIcons.Stack,
                             badge = Shapes.cookie6,
                             container = MaterialTheme.colorScheme.secondaryContainer,
@@ -181,7 +181,7 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
                 }
                 item {
                     Text(
-                        "Témy",
+                        "Témata",
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.padding(start = 8.dp, top = 8.dp),
                     )
@@ -221,13 +221,13 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
         ) {
             ContinueButton(
                 title = when {
-                    openRound != null -> "Pokračovať"
-                    vm.isFresh -> "Začať"
-                    else -> "Ďalšie kolo"
+                    openRound != null -> "Pokračovat"
+                    vm.isFresh -> "Začít"
+                    else -> "Další kolo"
                 },
                 subtitle = when {
-                    openRound != null -> "Rozrobené kolo, otázka ${openRound.round.displayNumber} z ${openRound.round.total}"
-                    vm.isFresh -> "Prvých ${preview.size} otázok, od úvodu do Linuxu"
+                    openRound != null -> "Rozpracované kolo, otázka ${openRound.round.displayNumber} z ${openRound.round.total}"
+                    vm.isFresh -> "Prvních ${preview.size} otázek, od úvodu do Linuxu"
                     else -> roundSubtitle(dueInRound, newInRound, preview.size)
                 },
                 onClick = vm::continueOrStart,
@@ -238,33 +238,33 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
     if (confirmDiscardRound && openRound != null) {
         AlertDialog(
             onDismissRequest = { confirmDiscardRound = false },
-            title = { Text("Rozrobené kolo sa zahodí") },
+            title = { Text("Rozpracované kolo se zahodí") },
             text = {
                 Text(
-                    "Si na otázke ${openRound.round.displayNumber} z ${openRound.round.total}. Chyby začnú nové kolo a toto sa zahodí. " +
-                        "Odpovede, ktoré si už dal, ostanú započítané.",
+                    "Jsi na otázce ${openRound.round.displayNumber} z ${openRound.round.total}. Chyby začnou nové kolo a toto se zahodí. " +
+                        "Odpovědi, které jsi už dal, zůstanou započítané.",
                 )
             },
             confirmButton = {
                 TextButton(onClick = { confirmDiscardRound = false; vm.startMistakes() }) {
-                    Text("Zahodiť a začať Chyby", color = MaterialTheme.colorScheme.error)
+                    Text("Zahodit a začít Chyby", color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmDiscardRound = false }) { Text("Nechať kolo") } },
+            dismissButton = { TextButton(onClick = { confirmDiscardRound = false }) { Text("Nechat kolo") } },
         )
     }
 
     if (confirmDiscardExam) {
         AlertDialog(
             onDismissRequest = { confirmDiscardExam = false },
-            title = { Text("Zahodiť rozrobenú skúšku?") },
-            text = { Text("Odpovede z tohto pokusu sa nezapočítajú. Postup v otázkach ostane.") },
+            title = { Text("Zahodit rozpracovanou zkoušku?") },
+            text = { Text("Odpovědi z tohoto pokusu se nezapočítají. Postup v otázkách zůstane.") },
             confirmButton = {
                 TextButton(onClick = { vm.discardExam(); confirmDiscardExam = false }) {
-                    Text("Zahodiť", color = MaterialTheme.colorScheme.error)
+                    Text("Zahodit", color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmDiscardExam = false }) { Text("Nechať") } },
+            dismissButton = { TextButton(onClick = { confirmDiscardExam = false }) { Text("Nechat") } },
         )
     }
 
@@ -272,34 +272,34 @@ fun HomeScreen(vm: AppViewModel, notice: (@Composable () -> Unit)? = null) {
     if (confirmStartFresh && damaged != null) {
         AlertDialog(
             onDismissRequest = { confirmStartFresh = false },
-            title = { Text("Začať odznova?") },
+            title = { Text("Začít znovu?") },
             text = {
                 Text(
-                    "Poškodený súbor sa prepíše postupom, ktorý máš teraz v aplikácii. " +
-                        (damaged.backup?.let { "Kópia $it ostane uložená." }
-                            ?: "Zálohu sa nepodarilo vytvoriť, takže starý postup sa už nebude dať obnoviť."),
+                    "Poškozený soubor se přepíše postupem, který máš teď v aplikaci. " +
+                        (damaged.backup?.let { "Kopie $it zůstane uložená." }
+                            ?: "Zálohu se nepodařilo vytvořit, takže starý postup už nepůjde obnovit."),
                 )
             },
             confirmButton = {
                 TextButton(onClick = { vm.acceptFreshProgress(); confirmStartFresh = false }) {
-                    Text("Začať odznova", color = MaterialTheme.colorScheme.error)
+                    Text("Začít znovu", color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmStartFresh = false }) { Text("Zrušiť") } },
+            dismissButton = { TextButton(onClick = { confirmStartFresh = false }) { Text("Zrušit") } },
         )
     }
 
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("Začať odznova?") },
-            text = { Text("Vymaže sa celý tvoj postup: zvládnuté otázky, chyby aj odhad. Nedá sa to vrátiť.") },
+            title = { Text("Začít znovu?") },
+            text = { Text("Smaže se celý tvůj postup: zvládnuté otázky, chyby i odhad. Nedá se to vrátit.") },
             confirmButton = {
                 TextButton(onClick = { vm.resetProgress(); confirmReset = false }) {
-                    Text("Vymazať postup", color = MaterialTheme.colorScheme.error)
+                    Text("Smazat postup", color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Zrušiť") } },
+            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Zrušit") } },
         )
     }
 }
@@ -317,14 +317,14 @@ private fun agree(n: Int, stem: String) = "$n $stem" + when (n) {
 fun questionsWord(n: Int) = when {
     n == 1 -> "otázka"
     n in 2..4 -> "otázky"
-    else -> "otázok"
+    else -> "otázek"
 }
 
 private fun roundSubtitle(due: Int, new: Int, size: Int): String = when {
-    due > 0 && new > 0 -> "$size otázok: $due na zopakovanie, $new ${if (new in 2..4) "nové" else "nových"}"
-    due > 0 -> "$size otázok na zopakovanie"
-    new > 0 -> "$size otázok, z toho $new ${if (new in 2..4) "nové" else "nových"}"
-    else -> "$size otázok na precvičenie"
+    due > 0 && new > 0 -> "$size otázek: $due k zopakování, $new ${if (new in 2..4) "nové" else "nových"}"
+    due > 0 -> "$size otázek k zopakování"
+    new > 0 -> "$size otázek, z toho $new ${if (new in 2..4) "nové" else "nových"}"
+    else -> "$size otázek k procvičení"
 }.replace("1 nových", "1 nová")
 
 /**
@@ -369,9 +369,9 @@ private fun Header(subtitle: String, frozen: Boolean, onReset: () -> Unit) {
             )
         }
         Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "Viac") }
+            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "Více") }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text("Vymazať postup") }, onClick = { menu = false; onReset() })
+                DropdownMenuItem(text = { Text("Smazat postup") }, onClick = { menu = false; onReset() })
             }
         }
     }
@@ -387,20 +387,20 @@ private fun DamagedProgressCard(backupName: String?, onRetry: () -> Unit, onStar
     Surface(color = c.wrongContainer, contentColor = c.onWrongContainer, shape = MaterialTheme.shapes.extraLarge) {
         Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 10.dp, top = 14.dp, bottom = 8.dp)) {
             Text(
-                if (backupName != null) "Nepodarilo sa načítať tvoj postup, záloha je uložená" else "Nepodarilo sa načítať tvoj postup ani uložiť zálohu",
+                if (backupName != null) "Nepodařilo se načíst tvůj postup, záloha je uložená" else "Nepodařilo se načíst tvůj postup ani uložit zálohu",
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                (if (backupName != null) "Kópia súboru je v aplikácii ako $backupName. " else "") +
-                    "Pôvodný súbor sa neprepíše. Medzitým sa učíš s prázdnym postupom.\n" +
-                    "Kým nevyberieš, nový postup sa neukladá.",
+                (if (backupName != null) "Kopie souboru je v aplikaci jako $backupName. " else "") +
+                    "Původní soubor se nepřepíše. Mezitím se učíš s prázdným postupem.\n" +
+                    "Dokud nevybereš, nový postup se neukládá.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(end = 8.dp),
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onRetry) { Text("Skúsiť znova", color = c.onWrongContainer) }
-                TextButton(onClick = onStartFresh) { Text("Začať odznova", color = c.onWrongContainer) }
+                TextButton(onClick = onRetry) { Text("Zkusit znovu", color = c.onWrongContainer) }
+                TextButton(onClick = onStartFresh) { Text("Začít znovu", color = c.onWrongContainer) }
             }
         }
     }
@@ -450,15 +450,15 @@ private fun ReadinessSummary(readiness: Double, chance: Double, mastered: Int, t
                 }
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Odhad na skúške", style = MaterialTheme.typography.titleLarge)
+                    Text("Odhad u zkoušky", style = MaterialTheme.typography.titleLarge)
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        "Zvládnuté: $mastered ${zo(total)} $total otázok",
+                        "Zvládnuto: $mastered ${zo(total)} $total otázek",
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        "Šanca prejsť: ${chanceText(chance)}",
+                        "Šance projít: ${chanceText(chance)}",
                         style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp),
                         color = if (above) c.right else MaterialTheme.colorScheme.onSurface,
                     )
@@ -471,7 +471,7 @@ private fun ReadinessSummary(readiness: Double, chance: Double, mastered: Int, t
 }
 
 /** "z 50", but "zo 70" (sedemdesiat), "zo 40", "zo 60": the preposition follows the spoken number. */
-private fun zo(n: Int) = if (n.toString().first() in "467") "zo" else "z"
+private fun zo(n: Int) = if (n.toString().first() == '7' || n == 17) "ze" else "z"
 
 /** Estimate on a 0 to 100 track with the pass line at 80 %. */
 @Composable
@@ -485,7 +485,7 @@ private fun ExamMeter(value: Float, likely: Boolean) {
     Column {
         Box(Modifier.fillMaxWidth()) {
             Text(
-                "hranica 80 %",
+                "hranice 80 %",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
@@ -576,7 +576,7 @@ private fun LastExamRow(correct: Int, total: Int, hasMistakes: Boolean, onClick:
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "Posledná skúška: $correct/$total · " + if (hasMistakes) "pozrieť chyby" else "pozrieť výsledok",
+                "Poslední zkouška: $correct/$total · " + if (hasMistakes) "zobrazit chyby" else "zobrazit výsledek",
                 style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
@@ -620,11 +620,11 @@ private fun TopicRow(title: String, mastered: Int, learning: Int, total: Int, sh
             Spacer(Modifier.height(6.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 when {
-                    done -> LegendItem(scheme.primary, "Všetky zvládnuté")
-                    mastered == 0 && learning == 0 -> LegendItem(scheme.surfaceContainerHighest, "Všetko nové", hollow = true)
+                    done -> LegendItem(scheme.primary, "Všechny zvládnuté")
+                    mastered == 0 && learning == 0 -> LegendItem(scheme.surfaceContainerHighest, "Všechno nové", hollow = true)
                     else -> {
                         LegendItem(scheme.primary, agree(mastered, "zvládnut"))
-                        if (learning > 0) LegendItem(Uli.colors.learning, agree(learning, "rozroben"))
+                        if (learning > 0) LegendItem(Uli.colors.learning, agree(learning, "rozpracovan"))
                         val new = total - mastered - learning
                         if (new > 0) LegendItem(scheme.surfaceContainerHighest, agree(new, "nov"), hollow = true)
                     }
@@ -679,10 +679,10 @@ private fun OpenExamCard(answered: Int, total: Int, onResume: () -> Unit, onDisc
                 ShapeBadge(UliIcons.Timer, Shapes.clover4, scheme.tertiary, scheme.onTertiary, size = 40.dp, iconSize = 20.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Rozrobená skúška", style = MaterialTheme.typography.titleMedium)
+                    Text("Rozpracovaná zkouška", style = MaterialTheme.typography.titleMedium)
                     Text(examProgress(answered, total), style = MaterialTheme.typography.bodyMedium, color = scheme.onTertiaryContainer.copy(alpha = 0.8f))
                 }
-                TextButton(onClick = onDiscard) { Text("Zahodiť", color = scheme.onTertiaryContainer) }
+                TextButton(onClick = onDiscard) { Text("Zahodit", color = scheme.onTertiaryContainer) }
             }
             Spacer(Modifier.height(12.dp))
             Button(
@@ -690,7 +690,7 @@ private fun OpenExamCard(answered: Int, total: Int, onResume: () -> Unit, onDisc
                 colors = ButtonDefaults.buttonColors(containerColor = scheme.tertiary, contentColor = scheme.onTertiary),
                 modifier = Modifier.fillMaxWidth().padding(end = 10.dp).height(52.dp),
             ) {
-                Text("Pokračovať v skúške", fontFamily = Rounded, fontWeight = FontWeight.W700, fontSize = 17.sp)
+                Text("Pokračovat ve zkoušce", fontFamily = Rounded, fontWeight = FontWeight.W700, fontSize = 17.sp)
             }
         }
     }

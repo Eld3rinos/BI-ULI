@@ -177,7 +177,7 @@ private fun RoundTopBar(s: QuizState, onClose: () -> Unit, animate: Boolean) {
         }
     }
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Zavrieť kolo") }
+        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Zavřít kolo") }
         SegmentedProgress(segments, Modifier.weight(1f).padding(horizontal = 6.dp), animate = animate)
         Spacer(Modifier.width(10.dp))
         // Corrections do not pretend to be the next card: they say how many missed cards are still waiting,
@@ -186,8 +186,8 @@ private fun RoundTopBar(s: QuizState, onClose: () -> Unit, animate: Boolean) {
         Text(
             when {
                 !r.isRetry -> "${r.displayNumber}/${r.total}"
-                left == 0 -> "Opravené"
-                else -> "Oprava · ešte $left"
+                left == 0 -> "Opraveno"
+                else -> "Oprava · ještě $left"
             },
             fontFamily = Rounded,
             fontWeight = FontWeight.W700,
@@ -201,8 +201,8 @@ private fun RoundTopBar(s: QuizState, onClose: () -> Unit, animate: Boolean) {
             modifier = Modifier.semantics {
                 contentDescription = when {
                     !r.isRetry -> "Otázka ${r.displayNumber} z ${r.total}"
-                    left == 0 -> "Oprava, všetko opravené"
-                    else -> "Oprava, na opravu ostáva $left"
+                    left == 0 -> "Oprava, všechno opraveno"
+                    else -> "Oprava, k opravě zbývá $left"
                 }
             },
         )
@@ -301,8 +301,8 @@ private fun QuestionBody(
                             hint = {
                                 when {
                                     multi -> ChooseCounter(q.choose, selected.size, answered)
-                                    q.kind == Kind.TrueFalse -> Hint("Pravda, alebo nepravda? Ťukni.")
-                                    else -> Hint("Ťukni na odpoveď")
+                                    q.kind == Kind.TrueFalse -> Hint("Pravda, nebo nepravda? Ťukni.")
+                                    else -> Hint("Ťukni na odpověď")
                                 }
                             },
                         )
@@ -368,7 +368,7 @@ private fun QuestionBody(
                 scroll = scroll,
                 color = if (answered) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.background,
                 onMore = { scope.launch { scroll.animateScrollTo(scroll.maxValue) } },
-                moreLabel = if (answered) "Pokračuje nižšie" else "Ďalšie možnosti",
+                moreLabel = if (answered) "Pokračuje níže" else "Další možnosti",
             )
         }
         // Single choice has no bottom button: the options still end above the gesture bar, never under it.
@@ -388,13 +388,13 @@ private fun QuestionBody(
                     .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 12.dp),
             ) {
                 val last = state.round.index + 1 >= state.round.queue.size
-                BigButton(if (last) "Dokončiť kolo" else "Ďalej", onClick = onNext, trailing = true)
+                BigButton(if (last) "Dokončit kolo" else "Dál", onClick = onNext, trailing = true)
             }
         }
         if (multi && !answered) {
             Box(Modifier.navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp)) {
                 BigButton(
-                    text = "Skontrolovať",
+                    text = "Zkontrolovat",
                     enabled = selected.size == q.choose,
                     onClick = onSubmit,
                 )
@@ -454,7 +454,7 @@ fun FillColumn(
  * bottom while there is more, and (before the answer) a pill that jumps to the remaining options.
  */
 @Composable
-fun BoxScope.ScrollEdges(scroll: ScrollState, color: Color, onMore: (() -> Unit)?, moreLabel: String = "Ďalšie možnosti") {
+fun BoxScope.ScrollEdges(scroll: ScrollState, color: Color, onMore: (() -> Unit)?, moreLabel: String = "Další možnosti") {
     val motion = MaterialTheme.motionScheme
     val top by animateFloatAsState(if (scroll.value > 0) 1f else 0f, motion.fastEffectsSpec(), label = "topEdge")
     val more = scroll.canScrollForward
@@ -654,15 +654,15 @@ fun SkToggle(on: Boolean, onToggle: () -> Unit) {
         contentColor = if (on) scheme.onPrimary else scheme.onSurfaceVariant,
         border = if (on) null else androidx.compose.foundation.BorderStroke(1.dp, scheme.outlineVariant),
         modifier = Modifier.semantics {
-            contentDescription = "Slovenský preklad otázky"
-            stateDescription = if (on) "Zapnuté" else "Vypnuté"
+            contentDescription = "Český překlad otázky"
+            stateDescription = if (on) "Zapnuto" else "Vypnuto"
         },
     ) {
         Row(Modifier.heightIn(min = 40.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(UliIcons.Translate, null, Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
             // Never "S / K": the chip keeps its width and the topic tags wrap instead.
-            Text("SK", style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { })
+            Text("CZ", style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { })
         }
     }
 }
@@ -744,7 +744,7 @@ private fun FeedbackPanel(
             }
             Spacer(Modifier.height(20.dp))
             Text(
-                "Prečo",
+                "Proč",
                 style = MaterialTheme.typography.labelLarge,
                 color = scheme.onSurfaceVariant,
             )
@@ -788,7 +788,7 @@ private fun Verdict(correct: Boolean, streak: Int, comesBack: String?, frozen: B
         if (big) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 VerdictBadge(correct = true, frozen = frozen, scale = scale)
-                Text("Správne", style = MaterialTheme.typography.headlineLarge, color = accent, maxLines = 1)
+                Text("Správně", style = MaterialTheme.typography.headlineLarge, color = accent, maxLines = 1)
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (comesBack != null) {
@@ -807,7 +807,7 @@ private fun Verdict(correct: Boolean, streak: Int, comesBack: String?, frozen: B
                 Spacer(Modifier.width(if (correct) 14.dp else 10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (correct) "Správne" else "Nesprávne",
+                        if (correct) "Správně" else "Špatně",
                         style = MaterialTheme.typography.headlineMedium,
                         color = accent,
                         maxLines = 1,

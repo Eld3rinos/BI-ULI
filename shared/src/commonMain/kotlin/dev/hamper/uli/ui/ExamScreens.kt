@@ -117,7 +117,7 @@ fun ExamScreen(vm: AppViewModel) {
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 20.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { quit() }) { Icon(Icons.Filled.Close, contentDescription = "Ukončiť skúšku") }
+            IconButton(onClick = { quit() }) { Icon(Icons.Filled.Close, contentDescription = "Ukončit zkoušku") }
             ExamBar((s.exam.index).toFloat() / s.exam.ids.size, Modifier.weight(1f).padding(horizontal = 6.dp))
             Spacer(Modifier.width(12.dp))
             Icon(UliIcons.Timer, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -162,10 +162,10 @@ fun ExamScreen(vm: AppViewModel) {
     if (confirmQuit) {
         AlertDialog(
             onDismissRequest = { confirmQuit = false },
-            title = { Text("Odísť zo skúšky?") },
-            text = { Text("Pokus ostane uložený a dokončíš ho z Domova. Čas beží ďalej, ako na ostrej skúške.") },
-            confirmButton = { TextButton(onClick = { confirmQuit = false; vm.home() }) { Text("Odísť") } },
-            dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("Zostať") } },
+            title = { Text("Odejít ze zkoušky?") },
+            text = { Text("Pokus zůstane uložený a dokončíš ho z Domova. Čas běží dál, jako u ostré zkoušky.") },
+            confirmButton = { TextButton(onClick = { confirmQuit = false; vm.home() }) { Text("Odejít") } },
+            dismissButton = { TextButton(onClick = { confirmQuit = false }) { Text("Zůstat") } },
         )
     }
 }
@@ -224,7 +224,7 @@ private fun ExamQuestion(
                                     ChooseCounter(q.choose, st.selected.size, answered = false)
                                 } else {
                                     Text(
-                                        "Vyber a pokračuj. Výsledok uvidíš na konci.",
+                                        "Vyber a pokračuj. Výsledek uvidíš na konci.",
                                         style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -252,7 +252,7 @@ private fun ExamQuestion(
         }
         Box(Modifier.navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp)) {
             BigButton(
-                text = if (number == total) "Odovzdať" else "Ďalej",
+                text = if (number == total) "Odevzdat" else "Dál",
                 enabled = isCurrent && st.selected.size == q.choose,
                 onClick = onNext,
                 trailing = number != total,
@@ -285,14 +285,14 @@ fun ExamEndScreen(vm: AppViewModel) {
                 ) {
                     Column(Modifier.fillMaxWidth().padding(24.dp)) {
                         Text(
-                            "Skúška nanečisto",
+                            "Zkouška nanečisto",
                             style = MaterialTheme.typography.labelLarge,
                             color = if (res.passed) c.onRightContainer else c.onWrongContainer,
                         )
                         Spacer(Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                if (res.passed) "Prešiel si" else "Ešte nie",
+                                if (res.passed) "Prošel jsi" else "Ještě ne",
                                 style = MaterialTheme.typography.displaySmall,
                                 color = if (res.passed) c.onRightContainer else c.onWrongContainer,
                                 modifier = Modifier.weight(1f),
@@ -329,7 +329,7 @@ fun ExamEndScreen(vm: AppViewModel) {
                         PointsBar(res.points, accent, if (res.passed) c.onRightContainer else c.onWrongContainer)
                         Spacer(Modifier.height(14.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                            Stat("${res.correct} z ${res.total}", "správne")
+                            Stat("${res.correct} z ${res.total}", "správně")
                             Stat(formatDuration(summary.durationMs), "čas")
                             Stat("64 b", "hranica")
                         }
@@ -340,7 +340,7 @@ fun ExamEndScreen(vm: AppViewModel) {
             if (res.wrong.isNotEmpty()) {
                 item {
                     Text(
-                        "Kde si chyboval (${res.wrong.size})",
+                        "Kde jsi chyboval (${res.wrong.size})",
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 2.dp),
                     )
@@ -356,7 +356,7 @@ fun ExamEndScreen(vm: AppViewModel) {
         BottomActions(
             primary = "Hotovo",
             onPrimary = vm::home,
-            secondary = "Nová skúška",
+            secondary = "Nová zkouška",
             onSecondary = vm::startExam,
             modifier = Modifier.align(Alignment.BottomCenter),
             onMore = if (more) ({ scope.launch { list.animateScrollBy(list.layoutInfo.viewportSize.height * 0.6f) } }) else null,
@@ -387,9 +387,9 @@ private fun EstimateNote(pct: Int, chance: Double) {
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text("Odhad na skúške je teraz $pct %", style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp))
+                Text("Odhad u zkoušky je teď $pct %", style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp))
                 Text(
-                    "Rastie, keď odpoveď vydrží aj o pár hodín a dní. Jedna dobrá skúška ho len posunie.",
+                    "Roste, když odpověď vydrží i za pár hodin a dní. Jedna dobrá zkouška ho jen posune.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -432,7 +432,7 @@ fun ReviewItem(q: Question, picked: Set<Int>?, shape: androidx.compose.ui.graphi
         onClick = { open = !open },
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth().semantics { stateDescription = if (open) "Rozbalené" else "Zbalené" },
+        modifier = Modifier.fillMaxWidth().semantics { stateDescription = if (open) "Rozbaleno" else "Sbaleno" },
     ) {
         Column(Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()).padding(16.dp)) {
             Row(verticalAlignment = Alignment.Top) {
@@ -446,7 +446,7 @@ fun ReviewItem(q: Question, picked: Set<Int>?, shape: androidx.compose.ui.graphi
                 // The whole row opens it; the pill only says so.
                 Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurfaceVariant, shape = CircleShape) {
                     Row(Modifier.padding(start = 10.dp, end = 4.dp, top = 3.dp, bottom = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (open) "Skryť" else "Prečo", style = MaterialTheme.typography.labelLarge)
+                        Text(if (open) "Skrýt" else "Proč", style = MaterialTheme.typography.labelLarge)
                         Icon(Icons.Filled.KeyboardArrowDown, null, modifier = Modifier.size(20.dp).rotate(if (open) 180f else 0f))
                     }
                 }
@@ -509,7 +509,7 @@ fun BottomActions(
                 exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
                 modifier = Modifier.padding(bottom = 6.dp),
             ) {
-                MorePill("Pokračuje nižšie", onClick = { onMore?.invoke() })
+                MorePill("Pokračuje níže", onClick = { onMore?.invoke() })
             }
         }
         Column(

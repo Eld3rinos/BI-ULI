@@ -10,24 +10,24 @@ import kotlin.math.roundToInt
 /** "o 6 minút", "o hodinu", "o 4 hodiny", "zajtra", "o 3 dni", "o týždeň": a wait from now, rounded up to whole minutes. */
 fun inTime(ms: Long): String {
     val min = ((ms + 59_999) / 60_000).coerceAtLeast(1)
-    if (min < 60) return if (min == 1L) "o minútu" else "o $min " + plural(min, "minútu", "minúty", "minút")
+    if (min < 60) return if (min == 1L) "za minutu" else "za $min " + plural(min, "minutu", "minuty", "minut")
     val h = (ms + 30 * 60_000) / 3_600_000
-    if (h < 24) return if (h == 1L) "o hodinu" else "o $h " + plural(h, "hodinu", "hodiny", "hodín")
+    if (h < 24) return if (h == 1L) "za hodinu" else "za $h " + plural(h, "hodinu", "hodiny", "hodin")
     val d = (ms + 12 * 3_600_000) / 86_400_000
     return when (d) {
-        1L -> "zajtra"
-        7L -> "o týždeň"
-        else -> "o $d " + plural(d, "deň", "dni", "dní")
+        1L -> "zítra"
+        7L -> "za týden"
+        else -> "za $d " + plural(d, "den", "dny", "dní")
     }
 }
 
 /** "Znova o 4 hodiny", "Znova zajtra": when a card answered right comes due again. */
-fun comesBackIn(ms: Long): String? = if (ms <= 0) null else "Znova " + inTime(ms)
+fun comesBackIn(ms: Long): String? = if (ms <= 0) null else "Znovu " + inTime(ms)
 
 /** "Vráti sa o 3 otázky": when a missed card comes back in this round. */
 fun comesBackAfter(questions: Int): String = when {
-    questions <= 1 -> "Vráti sa hneď ako ďalšia"
-    else -> "Vráti sa o $questions " + plural(questions.toLong(), "otázku", "otázky", "otázok")
+    questions <= 1 -> "Vrátí se hned jako další"
+    else -> "Vrátí se za $questions " + plural(questions.toLong(), "otázku", "otázky", "otázek")
 }
 
 fun plural(n: Long, one: String, few: String, many: String) = when (n) {
@@ -45,35 +45,35 @@ fun roundEndNote(kind: RoundKind, ids: List<Int>, mistakes: List<Int>, progress:
         val first = cards.minBy { progress.card(it).dueAt }
         val card = progress.card(first)
         val wait = card.dueAt - now
-        val subject = if (many) "Prvá" else "Otázka"
-        val start = if (wait <= 0) "$subject je na rade hneď" else "$subject sa vráti ${inTime(wait)}"
+        val subject = if (many) "První" else "Otázka"
+        val start = if (wait <= 0) "$subject je na řadě hned" else "$subject se vrátí ${inTime(wait)}"
         val step = Srs.interval((card.box + 1).coerceAtMost(Srs.MAX_BOX))
-        return "$start, po správnej odpovedi ${inTime(step)}."
+        return "$start, po správné odpovědi ${inTime(step)}."
     }
     if (mistakes.isNotEmpty()) {
-        val lead = if (kind == RoundKind.Mistakes) "Opravené." else "Chyby si hneď opravil."
+        val lead = if (kind == RoundKind.Mistakes) "Opraveno." else "Chyby sis hned opravil."
         return "$lead ${whenBack(mistakes, mistakes.size > 1)}"
     }
-    if (kind != RoundKind.Mistakes) return "Všetko na prvý pokus."
+    if (kind != RoundKind.Mistakes) return "Všechno na první pokus."
     val left = ids.filter { Srs.isMistake(progress.card(it)) }
-    if (left.isEmpty()) return "Všetko na prvý pokus a z Chýb zmizli."
-    return "Všetko na prvý pokus. Z Chýb zmiznú, keď ich trafíš aj neskôr. ${whenBack(left, left.size > 1)}"
+    if (left.isEmpty()) return "Všechno na první pokus a z Chyb zmizely."
+    return "Všechno na první pokus. Z Chyb zmizí, když je trefíš i později. ${whenBack(left, left.size > 1)}"
 }
 
 /** "~57 %", with the ends said in words: a bare "pod 1 %" read as a verdict, not a forecast. */
 fun chanceText(p: Double): String {
     val pct = (p * 100).roundToInt()
     return when {
-        p < 0.05 -> "zatiaľ nízka"
+        p < 0.05 -> "zatím nízká"
         p > 0.99 -> "nad 99 %"
         else -> "~$pct %"
     }
 }
 
-/** "Dobré ráno", "Dobrý deň", "Dobrý večer" by the local hour. */
+/** "Dobré ráno", "Dobrý den", "Dobrý večer" by the local hour. */
 fun greeting(hour: Int): String = when (hour) {
     in 4..9 -> "Dobré ráno"
-    in 10..17 -> "Dobrý deň"
+    in 10..17 -> "Dobrý den"
     else -> "Dobrý večer"
 }
 
@@ -92,8 +92,8 @@ fun answeredToday(progress: ProgressData, now: Long, day: LocalDay = localDay(no
 fun todayLine(progress: ProgressData, now: Long, day: LocalDay = localDay(now)): String {
     val n = answeredToday(progress, now, day)
     val today = when {
-        n == 0 -> "dnes ešte nič"
-        else -> "dnes $n " + plural(n.toLong(), "otázka", "otázky", "otázok")
+        n == 0 -> "dnes ještě nic"
+        else -> "dnes $n " + plural(n.toLong(), "otázka", "otázky", "otázek")
     }
     return "${greeting(day.hour)} · $today"
 }

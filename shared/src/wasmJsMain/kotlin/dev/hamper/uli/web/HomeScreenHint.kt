@@ -23,16 +23,16 @@ import androidx.compose.ui.unit.dp
 internal fun HomeScreenHint(onHide: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer, shape = MaterialTheme.shapes.extraLarge) {
         Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 10.dp, top = 14.dp, bottom = 6.dp)) {
-            Text("Daj si ULI na plochu", style = MaterialTheme.typography.titleMedium)
+            Text("Dej si ULI na plochu", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             Text(
-                "V Safari ťukni na Zdieľať a potom na Pridať na plochu. Sprav to ešte pred učením: appka na ploche " +
-                    "začína od nuly a v Safari sa postup po 7 dňoch bez návštevy zmaže.",
+                "V Safari ťukni na Sdílet a potom na Přidat na plochu. Udělej to ještě před učením: appka na ploše " +
+                    "začíná od nuly a v Safari se postup po 7 dnech bez návštěvy smaže.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(end = 8.dp),
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onHide) { Text("Skryť", color = MaterialTheme.colorScheme.onSecondaryContainer) }
+                TextButton(onClick = onHide) { Text("Skrýt", color = MaterialTheme.colorScheme.onSecondaryContainer) }
             }
         }
     }

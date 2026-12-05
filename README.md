@@ -1,150 +1,149 @@
 <p align="center">
-  <img src="docs/media/hero.png" alt="ULI: appka na drill zápočtového testu BI-ULI" width="100%">
+  <img src="docs/media/hero.png" alt="ULI: appka na dril zápočtového testu BI-ULI" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://uli.hamper.dev/"><b>Otvoriť uli.hamper.dev</b></a>
-  &nbsp;·&nbsp; <a href="https://github.com/teoobarca/bi-uli/releases/latest/download/ULI.apk"><b>Stiahnuť APK pre Android</b></a>
-  &nbsp;·&nbsp; offline &nbsp;·&nbsp; zadarmo &nbsp;·&nbsp; bez registrácie
+  <a href="https://eld3rinos.github.io/BI-ULI/"><b>Otevřít eld3rinos.github.io/BI-ULI</b></a>
+  &nbsp;·&nbsp; offline &nbsp;·&nbsp; zdarma &nbsp;·&nbsp; bez registrace
 </p>
 
-**ULI** je appka na precvičenie zápočtového testu **BI-ULI (Úvod do Linuxu)** na FIT ČVUT. Beží na iPhone, Androide
-aj počítači: v prehliadači na [uli.hamper.dev](https://uli.hamper.dev/) alebo ako APK. Obsahuje všetkých 70 otázok
-z procvičovacieho testu, ktorý študenti zdieľajú na fit-wiki. Pri každej otázke sa dozvieš, prečo je odpoveď správna
-a prečo tá tvoja nebola. Kolo má 10 otázok, takže ho stihneš cestou v metre.
+**ULI** je appka na procvičení zápočtového testu **BI-ULI (Úvod do Linuxu)** na FIT ČVUT. Běží na iPhonu, Androidu
+i počítači v prohlížeči na [eld3rinos.github.io/BI-ULI](https://eld3rinos.github.io/BI-ULI/). Obsahuje všech 70 otázek
+z procvičovacího testu, který studenti sdílejí na fit-wiki. U každé otázky se dozvíš, proč je odpověď správná
+a proč ta tvoje nebyla. Kolo má 10 otázek, takže ho stihneš cestou v metru.
 
-Prvá verzia vznikla z jedného promptu v [Claude Code](https://claude.com/claude-code) a [T3 Code](https://t3.codes).
+Tohle je česká verze. Originál ve slovenštině napsal [teoobarca](https://github.com/teoobarca/bi-uli) a jeho první verze
+vznikla z jednoho promptu v [Claude Code](https://claude.com/claude-code) a [T3 Code](https://t3.codes).
 
-## Ako začať
+## Jak začít
 
-| Zariadenie | Čo spraviť |
+| Zařízení | Co udělat |
 |---|---|
-| **iPhone** (iOS 18.2+) | V Safari otvor [uli.hamper.dev](https://uli.hamper.dev/), ťukni na **Zdieľať** a **Pridať na plochu**. |
-| **Android** (13+) | Stiahni [**ULI.apk**](https://github.com/teoobarca/bi-uli/releases/latest/download/ULI.apk), ťukni naň, daj **Povoliť** a **Inštalovať**. |
-| **Počítač, starší Android** | Otvor [uli.hamper.dev](https://uli.hamper.dev/) v aktuálnom prehliadači. |
+| **iPhone** (iOS 18.2+) | V Safari otevři [eld3rinos.github.io/BI-ULI](https://eld3rinos.github.io/BI-ULI/), ťukni na **Sdílet** a **Přidat na plochu**. |
+| **Android, počítač** | Otevři [eld3rinos.github.io/BI-ULI](https://eld3rinos.github.io/BI-ULI/) v aktuálním prohlížeči. V Chromu ji můžeš přidat na plochu. |
 
-**iPhone: pridaj si ju na plochu ešte pred učením.** Appka na ploche začína od nuly a v samotnom Safari sa postup po
-7 dňoch bez návštevy zmaže.
+**iPhone: přidej si ji na plochu ještě před učením.** Appka na ploše začíná od nuly a v samotném Safari se postup po
+7 dnech bez návštěvy smaže.
 
 <table>
 <tr>
-<td width="300"><img src="docs/media/demo.gif" alt="Ukážka: jedno kolo v appke" width="300"></td>
+<td width="300"><img src="docs/media/demo.gif" alt="Ukázka: jedno kolo v appce (slovenská verze)" width="300"></td>
 <td>
 
-### Čo vie
+### Co umí
 
-- **Kolá po 10 otázkach.** Na odpoveď stačí jeden ťuk, možnosti máš dole pod palcom.
-- **Spätná väzba, ktorá učí.** Dozvieš sa, prečo je odpoveď správna, prečo je tvoja voľba zlá, dostaneš pomôcku
-  na zapamätanie a ukážku z terminálu.
-- **Chyby sa vracajú.** Otázka, ktorú pokazíš, príde znova o 3 otázky. Potom o pár minút, o pár hodín a o pár dní,
-  kým ju nevieš naisto (Leitnerove boxy).
-- **Skúška nanečisto.** 50 náhodných otázok bez nápovedy a so stopkami, výsledok v bodoch ako na ostrom teste.
-- **Úprimný odhad.** Domov ukáže, koľko by si mal na skúške a akú máš šancu prejsť. Po zlej odpovedi odhad nikdy
-  nestúpne.
-- **Otázky ostávajú po anglicky**, presne ako na teste. Tlačidlo SK ukáže slovenský preklad.
+- **Kola po 10 otázkách.** Na odpověď stačí jedno ťuknutí, možnosti máš dole pod palcem.
+- **Zpětná vazba, která učí.** Dozvíš se, proč je odpověď správná, proč je tvoje volba špatná, dostaneš pomůcku
+  na zapamatování a ukázku z terminálu.
+- **Chyby se vracejí.** Otázka, kterou pokazíš, přijde znovu za 3 otázky. Potom za pár minut, za pár hodin a za pár dní,
+  dokud ji neumíš najisto (Leitnerovy boxy).
+- **Zkouška nanečisto.** 50 náhodných otázek bez nápovědy a se stopkami, výsledek v bodech jako u ostrého testu.
+- **Upřímný odhad.** Domov ukáže, kolik bys měl u zkoušky a jakou máš šanci projít. Po špatné odpovědi odhad nikdy
+  nestoupne.
+- **Otázky zůstávají anglicky**, přesně jako v testu. Tlačítko CZ ukáže český překlad.
 
 </td>
 </tr>
 </table>
 
-## Zápočtový test v kocke
+## Zápočtový test v kostce
 
 | | |
 |---|---|
-| Čo to je | test **Final Comprehensive Exam (Modules 2-18)** v NetAcad kurze „ULI 2026“, píše sa v učebni FIT |
-| Otázky | 50 otázok po anglicky, náhodne zo všetkých kapitol |
-| Body | 1,6 b za otázku, spolu 80 b |
-| Na zápočet | **aspoň 64 b** (80 %), t. j. najviac 10 chýb |
+| Co to je | test **Final Comprehensive Exam (Modules 2-18)** v kurzu NetAcad „ULI 2026“, píše se v učebně FIT |
+| Otázky | 50 otázek anglicky, náhodně ze všech kapitol |
+| Body | 1,6 b za otázku, celkem 80 b |
+| Na zápočet | **alespoň 64 b** (80 %), tj. nejvýše 10 chyb |
 | Pokusy | 2 |
-| Pomôcky | žiadne, ani papier a pero, so sebou študentský preukaz |
-| Výsledok | hneď po odovzdaní |
+| Pomůcky | žádné, ani papír a tužka, s sebou studentský průkaz |
+| Výsledek | hned po odevzdání |
 
-Zdroje: [courses BI-ULI](https://courses.fit.cvut.cz/BI-ULI/classification/index.html) (body, pokusy, pomôcky),
-NetAcad kurz „ULI 2026“ (názov testu, 80 b, 2 pokusy), [fit-wiki BI-ULI](https://fit-wiki.cz/%C5%A1kola/p%C5%99edm%C4%9Bty/bi-uli)
-(50 otázok).
+Zdroje: [courses BI-ULI](https://courses.fit.cvut.cz/BI-ULI/classification/index.html) (body, pokusy, pomůcky),
+kurz NetAcad „ULI 2026“ (název testu, 80 b, 2 pokusy), [fit-wiki BI-ULI](https://fit-wiki.cz/%C5%A1kola/p%C5%99edm%C4%9Bty/bi-uli)
+(50 otázek).
 
-**Kľúč je overený.** Odpovede v appke boli overené na ostrom teste (ZS 2026/27) a zhodujú sa na **100 %**.
+**Klíč je ověřený.** Podle autora originálu byly odpovědi v appce ověřeny na ostrém testu (ZS 2026/27) a shodují se
+na **100 %**.
 
-**Sú to práve týchto 70 otázok?** Oficiálne courses hovorí len „náhodně vybrané otázky ze všech kapitol“. Študenti
-na fit-wiki však od roku 2019 zhodne píšu, že ostrý test je výber 50 otázok z poolu 70 a že procvičovací test
-„obsahuje vše co může být v testu“. Tých 70 otázok zároveň pokrýva všetky kapitoly. Istotu na 100 % ti nedá nikto,
-ale všetko nasvedčuje tomu, že áno.
+**Je to právě těchto 70 otázek?** Oficiálně courses říká jen „náhodně vybrané otázky ze všech kapitol“. Studenti
+na fit-wiki však od roku 2019 shodně píšou, že ostrý test je výběr 50 otázek z poolu 70 a že procvičovací test
+„obsahuje vše co může být v testu“. Těch 70 otázek zároveň pokrývá všechny kapitoly. Jistotu na 100 % ti nedá nikdo,
+ale všechno tomu nasvědčuje.
 
-**Prihlás sa vopred.** Na netacad.com si skontroluj, že sa dostaneš do kurzu „ULI 2026“. Podľa Discordu ľudia
-často zistia až pred testom, že nemajú heslo.
+**Přihlas se předem.** Na netacad.com si zkontroluj, že se dostaneš do kurzu „ULI 2026“. Podle Discordu lidé
+často zjistí až před testem, že nemají heslo.
 
-## Pozor na týchto 9 otázok
+## Pozor na těchto 9 otázek
 
-Test sa hodnotí podľa kľúča Cisco/NDG, ktorý sa miestami nezhoduje so skutočným Linuxom. Appka učí odpoveď podľa
-kľúča, lebo za ňu dostaneš body, a pri týchto otázkach ťa na rozdiel upozorní.
+Test se hodnotí podle klíče Cisco/NDG, který se místy neshoduje se skutečným Linuxem. Appka učí odpověď podle
+klíče, protože za ni dostaneš body, a u těchto otázek tě na rozdíl upozorní.
 
-| # | Kľúč chce | V praxi |
+| # | Klíč chce | V praxi |
 |---|---|---|
-| 6 | Windows nemá „Linux compatibility mode“ | Windows 10/11 má WSL |
-| 7 | Interpretované jazyky „majú viac funkcií“ | Všeobecne to neplatí |
-| 33 | `tar -tzf foo.tar.gz` | GNU tar zvládne aj `tar -tf` (kompresiu rozpozná sám) |
-| 41 | `test $USERS -eq 5` | Pri hodnote 5 prejde aj `test $USERS = 5` (porovná reťazce) |
-| 44 | GPT: `sgdisk`, `gdisk`, `cgdisk` | Aj novší `sfdisk` už vie GPT |
-| 45 | `ps` ukáže len procesy aktuálneho shellu: True | Presnejšie: procesy s tvojím EUID na tom istom termináli |
-| 51 | `service network restart` „vypne rozhrania, znova načíta konfiguráciu…“ | Aj „zastaví a znova spustí“ je pravda |
-| 54 | Tradičný UNIX: 16 skupín | Závisí od verzie (V7 mal 1 aktívnu, BSD 16) |
-| 59 | `groupmod` nepridáva používateľov: False | shadow-utils 4.11+ má `groupmod -a -U` |
+| 6 | Windows nemá „Linux compatibility mode“ | Windows 10/11 mají WSL |
+| 7 | Interpretované jazyky „mají více funkcí“ | Obecně to neplatí |
+| 33 | `tar -tzf foo.tar.gz` | GNU tar zvládne i `tar -tf` (kompresi rozpozná sám) |
+| 41 | `test $USERS -eq 5` | Při hodnotě 5 projde i `test $USERS = 5` (porovná řetězce) |
+| 44 | GPT: `sgdisk`, `gdisk`, `cgdisk` | I novější `sfdisk` už umí GPT |
+| 45 | `ps` ukáže jen procesy aktuálního shellu: True | Přesněji: procesy s tvým EUID na stejném terminálu |
+| 51 | `service network restart` „vypne rozhraní, znovu načte konfiguraci…“ | I „zastaví a znovu spustí“ je pravda |
+| 54 | Tradiční UNIX: 16 skupin | Závisí na verzi (V7 měl 1 aktivní, BSD 16) |
+| 59 | `groupmod` nepřidává uživatele: False | shadow-utils 4.11+ má `groupmod -a -U` |
 
 ## Obrazovky
 
-<p align="center"><img src="docs/media/screens-light.png" alt="Obrazovky appky vo svetlom režime" width="100%"></p>
+Snímky jsou ze slovenského originálu, česká verze vypadá stejně.
+
+<p align="center"><img src="docs/media/screens-light.png" alt="Obrazovky appky ve světlém režimu" width="100%"></p>
 
 <details>
 <summary>Tmavý režim</summary>
-<p align="center"><img src="docs/media/screens-dark.png" alt="Obrazovky appky v tmavom režime" width="100%"></p>
+<p align="center"><img src="docs/media/screens-dark.png" alt="Obrazovky appky v tmavém režimu" width="100%"></p>
 </details>
 
 ## Časté otázky
 
-**Potrebuje internet?** APK vôbec, nemá naň ani povolenie. Web len pri prvom otvorení (asi 5 MB), potom ide aj offline.
+**Potřebuje internet?** Jen při prvním otevření (asi 5 MB), potom jde i offline.
 
-**Kde je môj postup?** Len v tvojom zariadení, bez účtu. Medzi zariadeniami, ani medzi APK a webom, sa neprenáša.
+**Kde je můj postup?** Jen v tvém zařízení, bez účtu. Mezi zařízeními se nepřenáší.
 
-**Ako appku aktualizujem?** Web sám: novú verziu uvidíš, keď ju zavrieš a znova otvoríš. APK stiahni a nainštaluj cez
-staré, postup ostane.
+**Jak appku aktualizuji?** Sama: novou verzi uvidíš, když ji zavřeš a znovu otevřeš.
 
-**Na iPhone sa neotvorí.** Treba iOS 18.2 alebo novší. Na staršom použi počítač.
+**Na iPhonu se neotevře.** Je potřeba iOS 18.2 nebo novější. Na starším použij počítač.
 
-**Android hlási „neznámy zdroj“ alebo Play Protect.** Je to bežné pri appkách mimo Google Play. Celý zdrojový kód je
-tu v repe, APK si môžeš zostaviť aj sám (pozri nižšie).
-
-**Našiel som chybu v otázke alebo vo vysvetlení.** Založ [issue](https://github.com/teoobarca/bi-uli/issues) alebo
+**Našel jsem chybu v otázce nebo ve vysvětlení.** Založ [issue](https://github.com/Eld3rinos/BI-ULI/issues) nebo
 uprav [`content/questions.json`](content/questions.json) a pošli pull request. Každá otázka je jeden objekt
-s textom, možnosťami, vysvetlením a ukážkou.
+s textem, možnostmi, vysvětlením a ukázkou. Český text je v polích `questionSk`, `explanation`, `hook` a `note`
+(názvy polí zůstaly z originálu).
 
 <details>
-<summary><b>Pre vývojárov</b></summary>
+<summary><b>Pro vývojáře</b></summary>
 
-Kotlin, Compose Multiplatform, Material 3: jeden kód pre Android aj web (Kotlin/Wasm). Žiadny server ani analytika.
+Kotlin, Compose Multiplatform, Material 3: jeden kód pro Android i web (Kotlin/Wasm). Žádný server ani analytika.
 
-- `content/questions.json`: 70 otázok, zdroj pravdy. `python3 content/check.py` ho skontroluje.
-- `shared/src/commonMain/kotlin/dev/hamper/uli/`: celá appka. `engine/` je učenie (Leitnerove boxy, kolá,
-  skúška, odhad), pokryté unit testami.
-- `app/` je obal pre Android, `shared/src/wasmJsMain/` obal pre prehliadač.
-- Postup je v `progress.json`, rozrobené kolo alebo skúška v `session.json` (na webe v `localStorage`). Poškodené dáta
-  sa nezmažú, appka ich odloží bokom.
+- `content/questions.json`: 70 otázek, zdroj pravdy. `python3 content/check.py` ho zkontroluje.
+- `shared/src/commonMain/kotlin/dev/hamper/uli/`: celá appka. `engine/` je učení (Leitnerovy boxy, kola,
+  zkouška, odhad), pokryté unit testy.
+- `app/` je obal pro Android, `shared/src/wasmJsMain/` obal pro prohlížeč.
+- Postup je v `progress.json`, rozpracované kolo nebo zkouška v `session.json` (na webu v `localStorage`). Poškozená
+  data se nesmažou, appka je odloží stranou.
 
 ```sh
-scripts/gate.sh                  # testy + debug build + preklad webu + kontrola obsahu
-scripts/web.sh                   # webová verzia do build/web/
-uvx --with playwright==1.64.0 python scripts/web-check.py   # preklikne ju ako iPhone, Android a počítač
-scripts/web-publish.sh           # zverejní ju na uli.hamper.dev (GitHub Pages)
-scripts/capture.sh <dir>         # zábery obrazoviek v oboch témach (emulátor)
-./gradlew :app:assembleRelease   # potrebuje podpisový kľúč v ~/.uli/android-signing.properties
+scripts/web.sh                   # webová verze do build/web/ (stačí JDK 21+, Android SDK není potřeba)
+build/tools-venv/bin/python scripts/web-check.py   # proklikne ji jako iPhone, Android a počítač (Playwright)
+scripts/web-publish.sh           # zveřejní ji na GitHub Pages (větev gh-pages)
+scripts/gate.sh                  # testy + debug build + překlad webu + kontrola obsahu (potřebuje Android SDK)
+./gradlew :app:assembleRelease   # APK, potřebuje Android SDK a podpisový klíč v ~/.uli/android-signing.properties
 ```
 
-Potrebuješ JDK 21 a Android SDK (compileSdk 37). Debug build (`./gradlew :app:installDebug`) kľúč nepotrebuje.
+`scripts/web.sh` si fonttools nainstaluje samo do `build/tools-venv` (nebo použije `uvx`, je-li k dispozici).
+Pro `web-check.py` doinstaluj do stejného venv `playwright==1.64.0` a spusť `build/tools-venv/bin/playwright install webkit chromium`.
 
 </details>
 
-## Licencia
+## Licence
 
-Neoficiálny študentský projekt, nemá nič spoločné s ČVUT, FIT ani Cisco. Texty otázok a odpovedí patria
-Cisco Networking Academy / NDG (kurz Linux Essentials) a pochádzajú z procvičovacieho testu, ktorý študenti
-zdieľajú na fit-wiki. Vysvetlenia, preklady a kód sú pod licenciou [MIT](LICENSE). Fonty Google Sans Flex
-a JetBrains Mono sú pod licenciou [OFL](licenses/).
+Neoficiální studentský projekt, nemá nic společného s ČVUT, FIT ani Cisco. Texty otázek a odpovědí patří
+Cisco Networking Academy / NDG (kurz Linux Essentials) a pocházejí z procvičovacího testu, který studenti
+sdílejí na fit-wiki. Vysvětlení, překlady a kód jsou pod licencí [MIT](LICENSE) (originál © teoobarca). Fonty
+Google Sans Flex a JetBrains Mono jsou pod licencí [OFL](licenses/).

@@ -223,7 +223,7 @@ fun Terminal(demo: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * The demo folded into one obviously tappable row ("Ukážka v termináli" and its first command); a tap opens the
+ * The demo folded into one obviously tappable row ("Ukázka v terminálu" and its first command); a tap opens the
  * full terminal in place and scrolls it into view, another tap folds it again.
  */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
@@ -243,8 +243,8 @@ fun TerminalPeek(demo: String, open: Boolean, onToggle: () -> Unit, modifier: Mo
             .fillMaxWidth()
             .bringIntoViewRequester(requester)
             .clip(RoundedCornerShape(18.dp))
-            .clickable(onClickLabel = if (open) "Skryť ukážku" else "Ukázať ukážku", role = androidx.compose.ui.semantics.Role.Button) { onToggle() }
-            .semantics { stateDescription = if (open) "Rozbalené" else "Zbalené" }
+            .clickable(onClickLabel = if (open) "Skrýt ukázku" else "Ukázat ukázku", role = androidx.compose.ui.semantics.Role.Button) { onToggle() }
+            .semantics { stateDescription = if (open) "Rozbaleno" else "Sbaleno" }
             .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
     ) {
         if (open) {
@@ -255,7 +255,7 @@ fun TerminalPeek(demo: String, open: Boolean, onToggle: () -> Unit, modifier: Mo
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Ukážka v termináli", style = MaterialTheme.typography.labelLarge, color = c.terminalText)
+                    Text("Ukázka v terminálu", style = MaterialTheme.typography.labelLarge, color = c.terminalText)
                     Spacer(Modifier.height(2.dp))
                     Text(
                         buildAnnotatedString {

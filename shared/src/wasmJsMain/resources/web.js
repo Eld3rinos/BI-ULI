@@ -6,11 +6,11 @@ window.uliWeb = (() => {
   // index.html's #splash stays until the app has drawn its first frame (Main.kt calls ready()). Its bar counts the bytes
   // the app's files have brought, out of the total scripts/web.sh writes into the meta "uli-bytes".
   const TEXT = {
-    first: "Prvýkrát sa sťahuje celá appka, asi 5 MB. Potom sa otvára hneď, aj bez internetu.",
-    stalled: "Sťahovanie stojí. Skontroluj pripojenie na internet.",
-    offline: "Appku sa nepodarilo stiahnuť. Skontroluj pripojenie na internet a skús to znova.",
-    old: "Tento prehliadač appku nespustí. Treba iOS 18.2 alebo novší, prípadne aktuálny Chrome či Firefox.",
-    broken: "Appku sa nepodarilo spustiť. Skús to znova; ak to nepomôže, založ issue na github.com/teoobarca/bi-uli.",
+    first: "Poprvé se stahuje celá appka, asi 5 MB. Potom se otevírá hned, i bez internetu.",
+    stalled: "Stahování stojí. Zkontroluj připojení k internetu.",
+    offline: "Appku se nepodařilo stáhnout. Zkontroluj připojení k internetu a zkus to znovu.",
+    old: "Tento prohlížeč appku nespustí. Je potřeba iOS 18.2 nebo novější, případně aktuální Chrome či Firefox.",
+    broken: "Appku se nepodařilo spustit. Zkus to znovu; pokud to nepomůže, založ issue na github.com/Eld3rinos/BI-ULI.",
   };
   const total = () => Number((document.querySelector('meta[name="uli-bytes"]') || {}).content) || 0;
   let splashOn = true, got = 0, lastByte = Date.now(), failedOnce = false;
@@ -57,7 +57,7 @@ window.uliWeb = (() => {
     const now = Date.now();
     if (now - lastByte > 15000 && now - started > 15000 && !document.hidden && !(t && got >= t)) { say(TEXT.stalled, "slow"); return; }
     el().classList.remove("slow");
-    say(now - started > 2500 && !(navigator.serviceWorker && navigator.serviceWorker.controller) ? TEXT.first : "Načítava sa…");
+    say(now - started > 2500 && !(navigator.serviceWorker && navigator.serviceWorker.controller) ? TEXT.first : "Načítá se…");
   }, 250);
   addEventListener("error", (e) => { if (splashOn) failure(e.error || e.message); else crashed(); });
   addEventListener("unhandledrejection", (e) => { if (splashOn) failure(e.reason); else crashed(); });
@@ -94,16 +94,16 @@ window.uliWeb = (() => {
     const b = document.createElement("div");
     b.id = "bar";
     b.setAttribute("role", "alert");
-    b.innerHTML = '<span></span><button type="button">Načítať znova</button><button type="button" class="x" aria-label="Zavrieť">✕</button>';
+    b.innerHTML = '<span></span><button type="button">Načíst znovu</button><button type="button" class="x" aria-label="Zavřít">✕</button>';
     b.querySelector("span").textContent = text;
     const again = b.querySelector("button");
     if (reload) again.addEventListener("click", () => location.reload()); else again.remove();
     b.querySelector(".x").addEventListener("click", () => { b.remove(); barShown = false; });
     document.body.appendChild(b);
   }
-  const crashed = () => bar("Niečo sa pokazilo.", true);
+  const crashed = () => bar("Něco se pokazilo.", true);
   // no reload here: it would throw away the answers that are not saved yet
-  const saveFailed = () => bar("Postup sa nedá uložiť. Nie si v súkromnom okne?", false);
+  const saveFailed = () => bar("Postup nejde uložit. Nejsi v anonymním okně?", false);
 
   // ---- the back gesture ----
   // The browser's back (the iOS edge swipe, the back button) is the app's back: one history entry above the page. It is

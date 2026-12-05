@@ -1,7 +1,7 @@
 {
   "name": "ULI",
   "short_name": "ULI",
-  "description": "Drill zápočtového testu BI-ULI (Úvod do Linuxu, FIT ČVUT).",
+  "description": "Dril zápočtového testu BI-ULI (Úvod do Linuxu, FIT ČVUT).",
   "lang": "sk",
   "id": "/",
   "start_url": "./",

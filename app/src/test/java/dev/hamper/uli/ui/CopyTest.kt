@@ -15,14 +15,14 @@ class CopyTest {
 
     @Test
     fun waitsAreSaidInWords() {
-        assertEquals("o 6 minút", inTime(6 * min))
-        assertEquals("o minútu", inTime(30_000))
-        assertEquals("o 3 minúty", inTime(3 * min))
-        assertEquals("o hodinu", inTime(hour))
-        assertEquals("o 4 hodiny", inTime(4 * hour))
-        assertEquals("zajtra", inTime(24 * hour))
-        assertEquals("o 3 dni", inTime(72 * hour))
-        assertEquals("o týždeň", inTime(7 * 24 * hour))
+        assertEquals("za 6 minut", inTime(6 * min))
+        assertEquals("za minutu", inTime(30_000))
+        assertEquals("za 3 minuty", inTime(3 * min))
+        assertEquals("za hodinu", inTime(hour))
+        assertEquals("za 4 hodiny", inTime(4 * hour))
+        assertEquals("zítra", inTime(24 * hour))
+        assertEquals("za 3 dny", inTime(72 * hour))
+        assertEquals("za týden", inTime(7 * 24 * hour))
     }
 
     @Test
@@ -32,14 +32,14 @@ class CopyTest {
         val later = Srs.answer(CardState(), false, now - 1 * min)
         val p = ProgressData(cards = mapOf(1 to missed, 2 to later))
         assertEquals(
-            "Chyby si hneď opravil. Prvá sa vráti o 6 minút, po správnej odpovedi o 4 hodiny.",
+            "Chyby sis hned opravil. První se vrátí za 6 minut, po správné odpovědi za 4 hodiny.",
             roundEndNote(RoundKind.Smart, listOf(1, 2, 3), listOf(1, 2), p, now),
         )
         assertEquals(
-            "Opravené. Otázka sa vráti o 9 minút, po správnej odpovedi o 4 hodiny.",
+            "Opraveno. Otázka se vrátí za 9 minut, po správné odpovědi za 4 hodiny.",
             roundEndNote(RoundKind.Mistakes, listOf(2), listOf(2), p, now),
         )
-        assertEquals("Všetko na prvý pokus.", roundEndNote(RoundKind.Smart, listOf(1), emptyList(), p, now))
+        assertEquals("Všechno na první pokus.", roundEndNote(RoundKind.Smart, listOf(1), emptyList(), p, now))
     }
 
     @Test
@@ -48,23 +48,23 @@ class CopyTest {
         val gone = CardState(box = 3, timesWrong = 1, timesRight = 3, dueAt = now + 24 * hour, lastSeenAt = now)
         val p = ProgressData(cards = mapOf(1 to stillMistake, 2 to gone))
         assertEquals(
-            "Všetko na prvý pokus. Z Chýb zmiznú, keď ich trafíš aj neskôr. Otázka sa vráti o 3 hodiny, po správnej odpovedi zajtra.",
+            "Všechno na první pokus. Z Chyb zmizí, když je trefíš i později. Otázka se vrátí za 3 hodiny, po správné odpovědi zítra.",
             roundEndNote(RoundKind.Mistakes, listOf(1, 2), emptyList(), p, now),
         )
-        assertEquals("Všetko na prvý pokus a z Chýb zmizli.", roundEndNote(RoundKind.Mistakes, listOf(2), emptyList(), p, now))
+        assertEquals("Všechno na první pokus a z Chyb zmizely.", roundEndNote(RoundKind.Mistakes, listOf(2), emptyList(), p, now))
     }
 
     @Test
     fun chanceEndsAreWords() {
-        assertEquals("zatiaľ nízka", chanceText(0.001))
-        assertEquals("zatiaľ nízka", chanceText(0.04))
+        assertEquals("zatím nízká", chanceText(0.001))
+        assertEquals("zatím nízká", chanceText(0.04))
         assertEquals("~57 %", chanceText(0.567))
         assertEquals("nad 99 %", chanceText(0.999))
     }
 
     @Test
     fun todayLineCountsQuestionsSinceMidnight() {
-        val zone = ZoneId.of("Europe/Bratislava")
+        val zone = ZoneId.of("Europe/Prague")
         // 2027-01-15 19:00 local.
         val evening = java.time.ZonedDateTime.of(2027, 1, 15, 19, 0, 0, 0, zone).toInstant().toEpochMilli()
         val p = ProgressData(
@@ -76,6 +76,6 @@ class CopyTest {
         )
         assertEquals(2, answeredToday(p, evening, localDay(evening, zone)))
         assertEquals("Dobrý večer · dnes 2 otázky", todayLine(p, evening, localDay(evening, zone)))
-        assertEquals("Dobré ráno · dnes ešte nič", todayLine(p, evening + 12 * hour, localDay(evening + 12 * hour, zone)))
+        assertEquals("Dobré ráno · dnes ještě nic", todayLine(p, evening + 12 * hour, localDay(evening + 12 * hour, zone)))
     }
 }

@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 # The web app: production build into build/web/, ready to serve as static files.
-# Needs JDK 21 and uvx (fonttools, to cut the fonts down to what the app uses).
+# Needs a JDK (21+) and fonttools, to cut the fonts down to what the app uses: through uvx when it is installed,
+# otherwise in a local venv (build/tools-venv) made with python3 -m venv. Works on macOS and Linux.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
-export JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk@21}
-export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
+# macOS defaults only when they exist; on Linux the JDK on PATH is used and no Android SDK is needed for the web build.
+[ -z "${JAVA_HOME:-}" ] && [ -d /opt/homebrew/opt/openjdk@21 ] && export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+[ -z "${ANDROID_HOME:-}" ] && [ -d "$HOME/Library/Android/sdk" ] && export ANDROID_HOME="$HOME/Library/Android/sdk"
+if command -v sha256sum >/dev/null; then SHA=sha256sum; else SHA="shasum -a 256"; fi
+if command -v uvx >/dev/null; then
+  fontpy() { uvx --quiet --from 'fonttools==4.60.1' python -I "$@"; }
+else
+  VENV="$ROOT/build/tools-venv"
+  [ -x "$VENV/bin/python" ] || { python3 -m venv "$VENV" && "$VENV/bin/pip" install -q 'fonttools==4.60.1'; }
+  fontpy() { "$VENV/bin/python" -I "$@"; }
+fi
 OUT="$ROOT/build/web"
 ./gradlew -q :shared:wasmJsBrowserDistribution
 mkdir -p "$OUT"
@@ -15,7 +25,7 @@ rsync -a --delete --delete-excluded --exclude '*.map' shared/build/dist/wasmJs/p
 # comes from the repo (questions, Kotlin sources), so the set is known; a character the font lacks fails the build,
 # because Skia would fetch a fallback font from Google for it. U+2060 (word joiner) gets an
 # empty glyph of no width.
-uvx --quiet --from 'fonttools==4.60.1' python -I - "$ROOT" "$OUT" <<'PY'
+fontpy - "$ROOT" "$OUT" <<'PY'
 import io, pathlib, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -56,13 +66,13 @@ for name, pin in (("google_sans_flex.ttf", {"wdth": 100, "opsz": None, "slnt": N
 PY
 
 # what loads before the first screen, for the splash's bar (resources/web.js)
-BYTES=$(cd "$OUT" && stat -f%z ./*.wasm ./*.ttf questions.json | awk '{s+=$1} END {print s}')
+BYTES=$(cd "$OUT" && cat ./*.wasm ./*.ttf questions.json | wc -c | tr -d ' ')
 REV=$(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo +)
 perl -0pi -e "s|<title>|<meta name=\"uli-bytes\" content=\"$BYTES\">\n  <meta name=\"uli-rev\" content=\"$REV\">\n  <title>|" "$OUT/index.html"
 
 # The service worker: every file comes from this build's cache, so the app starts the same on a weak signal and offline.
 # A new build installs beside it (fetched past the HTTP cache, so builds never mix) and takes over once the app is closed.
-CONTENT=$(cd "$OUT" && find . -type f ! -name sw.js | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-12)
+CONTENT=$(cd "$OUT" && find . -type f ! -name sw.js | LC_ALL=C sort | xargs $SHA | $SHA | cut -c1-12)
 FILES=$(cd "$OUT" && find . -type f ! -name sw.js ! -name '.*' | sed 's|^\./||' | LC_ALL=C sort | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin]))')
 cat > "$OUT/sw.js" <<EOF
 // Written by scripts/web.sh: this build's files from the cache, a new build takes over once the app is closed.
